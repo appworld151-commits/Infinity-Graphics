@@ -92,3 +92,14 @@ main{height:calc(100dvh - 64px);min-height:0;flex:1;grid-template-columns:170px 
 @media(prefers-reduced-motion:reduce){.dashboard,.dash-hero,.dash-heading,.dash-cards,.dashboard-recent,.workspace-enter{animation:none!important}}
 
 .dashboard-enter{animation:dashFade .45s ease both}
+
+
+/* Focus mode: show only the section selected from the workspace menu */
+main.section-focus{grid-template-columns:minmax(0,1fr)!important}
+main.section-focus>.left,main.section-focus>.center{display:none!important}
+main.section-focus>.right{grid-column:1/-1!important;width:100%;max-width:none;border:0;box-shadow:none;padding:18px 24px}
+main.section-focus>.right nav{gap:10px}
+main.section-focus>.right .pane{padding:22px 8px 32px}
+main.section-focus #templateGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+main.section-focus .setting-card{max-width:900px}
+@media(max-width:760px){main.section-focus>.right{padding:12px 10px}main.section-focus>.right .pane{padding:12px 4px}}
