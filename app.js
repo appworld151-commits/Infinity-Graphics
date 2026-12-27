@@ -11,7 +11,7 @@ function setLanguage(lang){
  const d=words[lang]||words.en;
  ['newText','newShape','addImage','addFont','myDesigns','clear','save','export'].forEach(k=>$(k).textContent=d[k]);
  document.querySelectorAll('.tab').forEach(b=>{if(d[b.dataset.tab])b.textContent=d[b.dataset.tab]});
- $('search').placeholder=d.search;$('customTemplateLabel').textContent=d.upload;
+ $('search').placeholder=d.search;$('customTemplateText').textContent=d.upload;
  $('settingsTitle').textContent=d.settingsTitle;$('templateTitle').textContent=d.templateTitle;
  $('studioTitle').textContent=d.studioTitle;$('layerTitle').textContent=d.layerTitle;
  $('languageLabel').textContent=d.language;$('appearanceLabel').textContent=d.appearance;
