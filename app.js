@@ -65,6 +65,8 @@ $('dashNavHome').onclick=showDashboard;
 $('dashNavTemplates').onclick=()=>openWorkspace('templates');
 $('dashNavCreate').onclick=()=>openWorkspace('blank');
 $('dashNavEdit').onclick=()=>openWorkspace('properties');
+$('dashNavDesigns').onclick=()=>{openWorkspace('templates');setTimeout(designs,220)};
+$('dashNavLayers').onclick=()=>openWorkspace('layers');
 $('dashNavSettings').onclick=()=>openWorkspace('settings');
 $('dashNavInfo').onclick=()=>openWorkspace('info');
 $('zoomIn').onclick=()=>{zoom=Math.min(200,zoom+10);render()};
