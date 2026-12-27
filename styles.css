@@ -103,3 +103,7 @@ main.section-focus>.right .pane{padding:22px 8px 32px}
 main.section-focus #templateGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 main.section-focus .setting-card{max-width:900px}
 @media(max-width:760px){main.section-focus>.right{padding:12px 10px}main.section-focus>.right .pane{padding:12px 4px}}
+
+/* In focused section view, hide the section switcher so only the chosen section remains visible. */
+main.section-focus>.right>nav{display:none!important}
+main.section-focus>.right{padding-top:24px}
