@@ -347,6 +347,7 @@ function paint(c,d){
       else if(l.type==='heart'){c.moveTo(0,-y);c.bezierCurveTo(x*1.9,0,x,y*1.7,0,y*.4);c.bezierCurveTo(-x,y*1.7,-x*1.9,0,0,-y)}
       else c.rect(x,y,l.w,l.h);
       c.fill();
+      if(l.type!=='line' && (l.sw||0)>0){c.strokeStyle=l.stroke||'#19153d';c.lineWidth=l.sw;c.lineJoin='round';c.stroke()}
     }
     c.restore();
   }
@@ -402,7 +403,7 @@ async function save(quiet){
   await store('designs','put',{...snap(),id:doc.id,name:doc.name,updated:Date.now(),thumb:canvasOf(doc,300/doc.w).toDataURL('image/jpeg',.8)});
   if(!quiet)toast(T('saved'));
 }
-function add(type,o){const l=layer(type,o);l.x=(doc.w-l.w)/2;l.y=(doc.h-l.h)/2;doc.layers.push(l);sel=l.id;commit();panels()}
+function add(type,o){const l=layer(type,o);if(!['text','image'].includes(type)){l.stroke='#19153d';l.sw=0}l.x=(doc.w-l.w)/2;l.y=(doc.h-l.h)/2;doc.layers.push(l);sel=l.id;commit();panels()}
 function refresh(){draw();panels();buttons()}
 
 /* ---------- Properties and layers panels ---------- */
@@ -415,6 +416,7 @@ function panels(){
     let h=`<button data-act="done">‹ ${T('done')}</button>`+(l.type==='text'?`<textarea data-k="text" dir="auto" placeholder="${T('typeHere')}">${esc(l.text)}</textarea>`:'')+`<button data-act="dup">⧉ ${T('copy')}</button><button data-act="del">🗑 ${T('del')}</button><button data-act="mid">⌖ ${T('mid')}</button><button data-act="front">⤒</button><button data-act="back">⤓</button>`;
     if(l.type==='text')h+=pick('font','font',[...BASE_FONTS,...fonts].map(f=>[f,f]),l.font)+field('size','fs','range',l.size,'min="12" max="300"')+pick('align','align',[['left','⇤'],['center','↔'],['right','⇥']],l.align)+field('bold','bold','checkbox','',l.bold?'checked':'')+pick('fx','effect',['none','shadow','outline','glow'].map(f=>[f,T(f)]),l.fx||'none');
     if(l.type!=='image')h+=field('color','color','color',l.color);else h+=`<button data-act="flip">⇋ ${T('flip')}</button>`+field('br','bright','range',l.br||1,'min="0.3" max="1.7" step="0.05"')+field('gray','gray','checkbox','',l.gray?'checked':'');
+    if(!['text','image'].includes(l.type))h+=`<div class="dim" style="margin:8px 0 2px;font-weight:700">${lang==='en'?'Shape formatting':'ڕێکخستنی شێوە'}</div>`+field('stroke',lang==='en'?'Outline color':'ڕەنگی چوارچێوە','color',l.stroke||'#19153d')+field('sw',lang==='en'?'Outline width':'ئەستووری چوارچێوە','range',l.sw||0,'min="0" max="40" step="1"');
     h+=`<button data-act="lock">🔒 ${T('lock')}</button>`;
     h+=field('w','w','range',l.w,`min="10" max="${doc.w*2}"`);
     if(l.type!=='text')h+=field('h','h','range',l.h,`min="4" max="${doc.h*2}"`);
