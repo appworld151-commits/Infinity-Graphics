@@ -3,3 +3,6 @@
 
 /* Selection and live editing fixes */
 .element{cursor:grab}.element:active{cursor:grabbing}#editor label{font-weight:600}#editor input:disabled,#editor select:disabled,#editor textarea:disabled{opacity:.45;cursor:not-allowed}.brand i{font-family:Arial,sans-serif;font-size:38px;font-weight:800;line-height:1;background:linear-gradient(135deg,#e8efff,#eee8ff);color:#4b65df;border:1px solid #dfe6ff;border-radius:13px;padding:2px 9px}.left button:focus-visible,.right button:focus-visible,.element:focus-visible{outline:2px solid #4569d5;outline-offset:2px}
+
+/* Studio editor refresh */
+#properties .studio-background{background:#f5f7ff;border:1px solid #e3e9ff;border-radius:12px;padding:8px 12px;margin:8px 0 16px}#properties h3{margin-top:14px}#poster .element.selected{outline:2px solid #4569d5;outline-offset:2px;z-index:20}
