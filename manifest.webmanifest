@@ -10,9 +10,9 @@
   "description": "Professional poster design and editing studio.",
   "icons": [
     {
-      "src": "icon.svg?v=6",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "./icon.png?v=1",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]
