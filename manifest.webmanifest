@@ -1,5 +1,5 @@
 {
-  "name": "Infinity Graphics — Poster Studio",
+  "name": "Infinity Graphics — Design Studio",
   "short_name": "Infinity Graphics",
   "start_url": "./",
   "scope": "./",
@@ -7,7 +7,7 @@
   "orientation": "any",
   "background_color": "#f7f9fc",
   "theme_color": "#10182b",
-  "description": "A professional poster design studio.",
+  "description": "Professional poster design and editing studio.",
   "icons": [
     {
       "src": "icon.svg",
