@@ -654,12 +654,12 @@ async function loadGitHubPngTemplates(){
     const r=await fetch('https://api.github.com/repos/appworld151-commits/Infinity-Graphics/contents/templates?ref=main',{headers:{Accept:'application/vnd.github+json'}});
     if(!r.ok)return [];
     const files=await r.json();
-    const pngs=files.filter(f=>f.type==='file'&&/\\.png$/i.test(f.name)&&f.download_url);
+    const pngs=files.filter(f=>f.type==='file'&&/\.png$/i.test(f.name)&&f.download_url);
     return await Promise.all(pngs.map(async f=>{
       const im=new Image();im.crossOrigin='anonymous';im.src=f.download_url;
       await im.decode();
       const w=im.naturalWidth||1080,h=im.naturalHeight||1350;
-      return {id:'github-'+f.sha,name:f.name.replace(/\\.png$/i,''),cat:'mine',w,h,bg:'#ffffff',layers:[layer('image',{src:f.download_url,x:0,y:0,w,h})],githubTemplate:true};
+      return {id:'github-'+f.sha,name:f.name.replace(/\.png$/i,''),cat:'mine',w,h,bg:'#ffffff',layers:[layer('image',{src:f.download_url,x:0,y:0,w,h})],githubTemplate:true};
     }));
   }catch(e){console.warn('GitHub templates could not be loaded',e);return []}
 }
