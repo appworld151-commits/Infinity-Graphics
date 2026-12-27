@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Infinity Graphics</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#10182b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Vazirmatn:wght@400;700;900&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Pacifico&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
 /* ---------- Theme ---------- */
@@ -314,7 +318,7 @@ const BASE_FONTS=[...BUILTIN.map(f=>f[0]),...WEB_FONTS,'Vazirmatn','Unbounded','
 const cv=$('#cv'),cx=cv.getContext('2d'),imgs={};
 
 /* ---------- Renderer (shared by editor, thumbnails, export) ---------- */
-function getImg(src){if(!imgs[src]){const i=imgs[src]=new Image;i.onload=()=>{draw();if(!$('#editor.on'))route()};i.src=src}return imgs[src]}
+function getImg(src){if(!imgs[src]){const i=imgs[src]=new Image;if(/^https?:/i.test(src))i.crossOrigin='anonymous';i.onload=()=>{draw();if(!$('#editor.on'))route()};i.src=src}return imgs[src]}
 function wrap(c,text,w){const out=[];for(const para of text.split('\n')){let line='';for(const word of para.split(' ')){const t=line?line+' '+word:word;if(line&&c.measureText(t).width>w){out.push(line);line=word}else line=t}out.push(line)}return out}
 function paint(c,d){
   let fill=d.bg;
@@ -645,13 +649,28 @@ function card(preview,title,actions){
   d.append(preview,b,r);return d;
 }
 const none=g=>{if(!g.children.length)g.innerHTML=`<p class="dim">${T('empty')}</p>`};
+async function loadGitHubPngTemplates(){
+  try{
+    const r=await fetch('https://api.github.com/repos/appworld151-commits/Infinity-Graphics/contents/templates?ref=main',{headers:{Accept:'application/vnd.github+json'}});
+    if(!r.ok)return [];
+    const files=await r.json();
+    const pngs=files.filter(f=>f.type==='file'&&/\\.png$/i.test(f.name)&&f.download_url);
+    return await Promise.all(pngs.map(async f=>{
+      const im=new Image();im.crossOrigin='anonymous';im.src=f.download_url;
+      await im.decode();
+      const w=im.naturalWidth||1080,h=im.naturalHeight||1350;
+      return {id:'github-'+f.sha,name:f.name.replace(/\\.png$/i,''),cat:'mine',w,h,bg:'#ffffff',layers:[layer('image',{src:f.download_url,x:0,y:0,w,h})],githubTemplate:true};
+    }));
+  }catch(e){console.warn('GitHub templates could not be loaded',e);return []}
+}
 async function showTemplates(){
   const custom=await store('templates','getAll');
+  const remote=await loadGitHubPngTemplates();
   $('#cats').innerHTML=['all','study','business','education','social','event','sale','mine'].map(c=>`<button data-c="${c}" class="${c===cat?'pri':''}">${T(c)}</button>`).join('');
   const g=$('#tlist');g.innerHTML='';
-  [...builtins(),...custom].filter(d=>cat==='all'||d.cat===cat).forEach(d=>{
+  [...builtins(),...custom,...remote].filter(d=>cat==='all'||d.cat===cat).forEach(d=>{
     const acts=[['use',()=>openDoc({...d,id:uid()})]];
-    if(d.id)acts.push(['del',async()=>{await store('templates','delete',d.id);showTemplates()},true]);
+    if(d.id&&!d.githubTemplate)acts.push(['del',async()=>{await store('templates','delete',d.id);showTemplates()},true]);
     g.append(card(canvasOf(d,360/Math.max(d.w,d.h)),d.name,acts));
   });none(g);
 }
@@ -831,6 +850,7 @@ $('#wipe').onclick=async e=>{
 
 /* ---------- Start ---------- */
 (async()=>{
+  if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
   apply();
   for(const [name,src] of BUILTIN)try{const face=new FontFace(name,`url(${src})`,{weight:'100 900'});document.fonts.add(face);await face.load()}catch{}
   document.fonts.onloadingdone=()=>draw();
