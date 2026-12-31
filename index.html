@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10182b">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon.png">
 <title>Infinity Graphics</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Vazirmatn:wght@400;700;900&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Pacifico&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
@@ -1119,6 +1123,14 @@ $('#pq').oninput=showPosters;
   await Promise.all([...Object.values(TISH).map(src=>[0,0,0,0,src]),...MINE.flatMap(t=>t[5])].map(p=>getImg(p[4]).decode().catch(()=>{})));
   route();
 })();
+</script>
+<script>
+// Register the existing service worker for offline caching and PWA support.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
