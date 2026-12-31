@@ -442,7 +442,7 @@ function side(){
   $('#sShapes').innerHTML=SHAPES.filter(([k])=>has(k)).map(([k,i])=>`<button data-add="${k}" title="${k}">${i}</button>`).join('');
   $('#sStick').innerHTML=STICKERS.map(e=>`<button data-sticker="${e}">${e}</button>`).join('');
   $('#sCombo').innerHTML=COMBOS.map((c,n)=>`<button data-combo="${n}" style="font:700 16px '${c[2]}',Vazirmatn;color:${c[4]};height:90px;white-space:normal">${c[0]}<br><small>${c[1]}</small></button>`).join('');
-  $('#sCats').innerHTML=['all','study','business','education','social','event','sale','mine'].map(c=>`<button data-c="${c}" class="${c===cat?'pri':''}">${T(c)}</button>`).join('');
+  $('#sCats').innerHTML=['all','study','anime','business','education','social','event','sale','mine'].map(c=>`<button data-c="${c}" class="${c===cat?'pri':''}">${T(c)}</button>`).join('');
   if(tab==='tpl')store('templates','getAll').then(own=>{const g=$('#sTpl');g.innerHTML='';[...builtins(),...own].filter(d=>(cat==='all'||d.cat===cat)&&has(d.name)).forEach(d=>{const c=canvasOf(d,260/Math.max(d.w,d.h));c.onclick=()=>{if(d.img){sync();if(doc.pages.length<2){doc.w=d.w;doc.h=d.h}}const list=structuredClone(d.layers);scaleLayers(list,d.w,d.h,doc.w,doc.h);Object.assign(doc,{bg:d.bg,bg2:d.bg2,layers:list});sel=null;commit();panels();fit()};g.append(c)})});
   if(tab==='up')store('uploads','getAll').then(list=>{const g=$('#sUp');g.innerHTML='';list.forEach(u=>{const i=new Image;i.src=u.src;i.onclick=()=>place(u);g.append(i)})});
   if(tab==='bg'){const g=$('#sBg');g.innerHTML='';[['#ffffff'],['#000000'],['#101a4a','#3b2a9e'],['#ff8fb8','#7b5cff'],['#ff3d5a','#ff8a2a'],['#063b3f','#0b7a75'],['#fff4d6','#ffd66b'],['#d9fbe8','#9be8c4'],['#05030f','#2b0f6b'],['#19d3da','#7b5cff']].forEach(([a,b=a])=>{const x=document.createElement('button');x.className='sw';x.style.background=`linear-gradient(135deg,${a},${b})`;x.onclick=()=>{doc.bg=a;doc.bg2=b;commit();panels()};g.append(x)})}
@@ -630,7 +630,24 @@ function study([en,ku,icon,v,bg,ink,ac]){
   else{t(icon,440,45,200,110,ink);t(name,70,210,940,68,ink);TIPS.forEach((tip,i)=>{const x=v===2?70+(i%2)*490:90,y=v===2?520+((i/2)|0)*380:480+i*195,w=v===2?450:900,h=v===2?340:155;b('rect',x,y,w,h,ac);t(String(i+1),x+(n?w-120:20),y+(v===2?30:35),100,54,on);t(tip[n],x+(v===2?20:120),y+(v===2?150:48),w-(v===2?40:240),36,on);});}
   return{name,cat:'study',w:1080,h:1350,bg,layers:L2};
 }
-const builtins=()=>[...STUDY.map(study),...mine(),...TPL.map(build)];
+function animeDesign(){
+  const w=1080,h=1350,accent='#ff3d91',cyan='#29e6ff',ink='#ffffff';
+  const shape=(type,o)=>layer(type,o);
+  const title=layer('text',{text:'ANIME TITLE',x:90,y:55,w:900,h:150,size:112,font:'Bebas Neue',bold:true,align:'center',color:ink});
+  const sub=layer('text',{text:'YOUR STORY • YOUR WORLD',x:120,y:190,w:840,h:55,size:30,font:'Unbounded',bold:true,align:'center',color:cyan});
+  const frame=shape('rect',{x:70,y:285,w:940,h:820,color:'#17102f',stroke:accent,sw:12,op:1});
+  const hint=layer('text',{text:'ADD YOUR ANIME IMAGE',x:160,y:665,w:760,h:100,size:58,font:'Bebas Neue',bold:true,align:'center',color:'#b8b1d9'});
+  const foot=layer('text',{text:'EPISODE 01  •  NEW SEASON',x:100,y:1145,w:880,h:65,size:34,font:'Bebas Neue',bold:true,align:'center',color:ink});
+  const tag=layer('text',{text:'@YOURNAME',x:100,y:1240,w:880,h:50,size:27,font:'Unbounded',bold:true,align:'center',color:cyan});
+  return {name:lang==='en'?'Anime poster — editable':'پۆستەری ئەنیمی — دەستکاریکراو',cat:'anime',w,h,bg:'#080719',bg2:'#351044',layers:[
+    shape('circle',{x:-130,y:250,w:360,h:360,color:accent,op:.16}),
+    shape('circle',{x:850,y:900,w:390,h:390,color:cyan,op:.13}),
+    shape('star',{x:890,y:80,w:95,h:95,color:cyan,op:.9}),
+    shape('rect',{x:0,y:0,w:1080,h:18,color:accent,op:1}),
+    title,sub,frame,hint,foot,tag
+  ]};
+}
+const builtins=()=>[...STUDY.map(study),...mine(),...TPL.map(build),animeDesign()];
 
 /* ---------- Home ---------- */
 async function home(){
